@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dinesh Patel's 60th Birthday - RSVP</title>
-<meta name="description" content="Saturday, December 26, 2026 at 4:00 PM, Dawat Restaurant, Concord NC. Please RSVP by December 15.">
+<meta name="description" content="Saturday, December 26, 2026 at 4:00 PM, Dawat Restaurant, Concord NC. Please RSVP by December 22.">
 <meta property="og:title" content="You're invited: Dinesh Patel's 60th Birthday">
-<meta property="og:description" content="Sat, Dec 26 at 4:00 PM, Dawat Restaurant, Concord NC. Tap to RSVP by Dec 15.">
+<meta property="og:description" content="Sat, Dec 26 at 4:00 PM, Dawat Restaurant, Concord NC. Tap to RSVP by Dec 22.">
 <meta property="og:image" content="https://acrazyhindu122.github.io/dinesh60/invite.jpg">
 <meta property="og:url" content="https://acrazyhindu122.github.io/dinesh60/">
 <meta property="og:type" content="website">
@@ -54,7 +54,7 @@ a{color:var(--gold)}
 </div>
 <div class="btns">
 <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=DAWAT%2C%2010099%20Weddington%20Rd%20Ext%2C%20Ste%20138%2C%20Concord%2C%20NC%2028027" target="_blank" rel="noopener">Get directions</a>
-<a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Dinesh%20Patel%27s%2060th%20Birthday&amp;dates=20261226T160000%2F20261226T200000&amp;ctz=America%2FNew_York&amp;location=DAWAT%2C%2010099%20Weddington%20Rd%20Ext%2C%20Ste%20138%2C%20Concord%2C%20NC%2028027&amp;details=RSVP%20by%20Dec%2015%20with%20330-780-6006" target="_blank" rel="noopener">Add to calendar</a>
+<a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Dinesh%20Patel%27s%2060th%20Birthday&amp;dates=20261226T160000%2F20261226T200000&amp;ctz=America%2FNew_York&amp;location=DAWAT%2C%2010099%20Weddington%20Rd%20Ext%2C%20Ste%20138%2C%20Concord%2C%20NC%2028027&amp;details=RSVP%20by%20Dec%2022%20with%20330-780-6006" target="_blank" rel="noopener">Add to calendar</a>
 </div>
 </section>
 
@@ -87,12 +87,16 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 </style>
 <section class="panel" aria-labelledby="rv">
 <h2 id="rv" style="font-size:30px;text-align:center">Kindly RSVP</h2>
-<p style="text-align:center;margin:6px 0 0;color:var(--soft);font-size:14px">Please reply by <b style="color:var(--gold)">December 15</b></p>
+<p style="text-align:center;margin:6px 0 0;color:var(--soft);font-size:14px">Please reply by <b style="color:var(--gold)">December 22</b></p>
 <div class="orn" aria-hidden="true"><i></i><b></b><i></i></div>
 <form id="f" novalidate>
 <div>
-<label class="lbl" for="nm">Your name or family</label>
-<input class="txt" type="text" id="nm" autocomplete="name" placeholder="Shah family">
+<label class="lbl" for="nm">First name</label>
+<input class="txt" type="text" id="nm" autocomplete="given-name" placeholder="Ajay">
+</div>
+<div>
+<label class="lbl" for="ln">Last name <span style="font-weight:400;opacity:.7">(optional)</span></label>
+<input class="txt" type="text" id="ln" autocomplete="family-name" placeholder="Patel">
 </div>
 <fieldset>
 <legend class="lbl">Will you be joining us?</legend>
@@ -123,7 +127,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 <script>
 {
 const F='https://docs.google.com/forms/d/e/1FAIpQLSem495l_XiphxQZvI-5PhHiVOtgShIsWPNKZ_tZQvtQpnft4g/formResponse';
-const f=document.getElementById('f'),nm=document.getElementById('nm'),ac=document.getElementById('ac'),go=document.getElementById('go'),er=document.getElementById('er'),ad=document.getElementById('ad'),ok=document.getElementById('ok');
+const f=document.getElementById('f'),nm=document.getElementById('nm'),ln=document.getElementById('ln'),ac=document.getElementById('ac'),go=document.getElementById('go'),er=document.getElementById('er'),ad=document.getElementById('ad'),ok=document.getElementById('ok');
 let adults=2,busy=false;
 const coming=()=>document.querySelector('input[name=c]:checked').value;
 const sync=()=>{ac.textContent=adults;ad.hidden=coming()!=='Yes'};
@@ -133,8 +137,9 @@ nm.addEventListener('input',()=>{er.textContent=''});
 document.querySelectorAll('input[name=c]').forEach(r=>r.addEventListener('change',sync));
 const send=async()=>{
 if(busy)return;
-const n=nm.value.trim();
-if(!n){er.textContent='Enter your name first.';nm.focus();return}
+const fn=nm.value.trim();
+if(!fn){er.textContent='Please enter your first name.';nm.focus();return}
+const n=(fn+' '+ln.value.trim()).trim();
 busy=true;go.textContent='Sending…';ok.hidden=true;er.textContent='';
 const d=new URLSearchParams();
 d.append('entry.877086558',n);
